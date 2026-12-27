@@ -44,6 +44,18 @@ I treated each video’s caption as its headline and asked three questions.
 
 [Monthly averages](results/tables/rq1_monthly_trends.csv) · [Trend tests](results/tables/rq1_mann_kendall_tests.csv) · [Predicted likes](results/tables/figure2_predicted_likes_curve.csv)
 
+<p align="center">
+  <a href="results/figures/figureB1_outlet_emotion_en.png">
+    <img src="results/figures/figureB1_outlet_emotion_en.png" width="50%" alt="Figure B1. Monthly mean emotional intensity across seven news outlets, 2019–2026.">
+  </a>
+</p>
+
+<p align="center">
+  <a href="results/figures/figureB2_outlet_gap_en.png">
+    <img src="results/figures/figureB2_outlet_gap_en.png" width="50%" alt="Figure B2. Monthly share of captions with an information gap across seven news outlets, 2019–2026.">
+  </a>
+</p>
+
 ## Main Contributions
 
 - Tracking the two strategies separately shows how emotional language became more restrained while the frequency of information gaps changed little.

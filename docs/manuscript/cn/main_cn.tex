@@ -1,0 +1,234 @@
+% !TeX program = xelatex
+% !BIB program = biber
+% 在本目录执行 latexmk -xelatex -jobname=clickbait_douyin_cn main_cn.tex
+\documentclass[UTF8,zihao=-4,oneside,openany,fontset=none]{ctexbook}
+\usepackage{lzu-thesis}
+\usepackage{multirow}
+\usepackage{float}
+\addbibresource{references.bib}
+\DeclareFieldFormat{titlecase}{\href{https://doi.org/\thefield{doi}}{#1}\nobreak}
+\AtBeginBibliography{\xeCJKsetup{PunctStyle=plain}\interlinepenalty=10000\raggedright\hyphenpenalty=10000}
+
+\newcommand{\researchquestion}[2]{%
+  \par\nobreak\vspace{4bp}%
+  \begingroup
+  \leftskip=1.2\ccwd\hangindent=2.8em\hangafter=1\noindent
+  \makebox[2.8em][l]{\textbf{#1：}}#2\par\vspace{4bp}%
+  \endgroup
+}
+
+\newcommand{\TitleCN}{中国主流媒体短视频新闻的标题党策略及其传播表现\\——基于抖音平台的纵向分析}
+\newcommand{\TitleEN}{Clickbait Strategies and Audience Engagement\\in Short-Video News: A Longitudinal Analysis\\of Chinese Mainstream Media on Douyin}
+\makeatletter
+\newcommand{\CoverTitleLines}{%
+  \lz@titlerow{论文题目（中文）}{中国主流媒体短视频新闻的标题党策略}\vspace{8bp}%
+  \lz@titlerow{}{及其传播表现——基于抖音平台的纵向分析}\vspace{12bp}%
+  \lz@titlerow{论文题目（英文）}{\frenchspacing\lzsize{14.5}{20}Clickbait Strategies and Audience Engagement}\vspace{8bp}%
+  \lz@titlerow{}{\frenchspacing\lzsize{14.5}{20}in Short-Video News: A Longitudinal Analysis}\vspace{8bp}%
+  \lz@titlerow{}{\frenchspacing\lzsize{14.5}{20}of Chinese Mainstream Media on Douyin}%
+}
+\makeatother
+\newcommand{\StudentName}{黎子豪}
+\newcommand{\StudentID}{}
+\newcommand{\College}{新闻与传播学院}
+\newcommand{\Supervisor}{}
+\newcommand{\Major}{}
+\newcommand{\Grade}{}
+\setlength{\emergencystretch}{3em}
+\interfootnotelinepenalty=10000
+\clubpenalty=10000
+\widowpenalty=10000
+
+\begin{document}
+
+\thesiscover
+
+\begin{cnabstract}
+抖音用户不必点击标题就能观看新闻视频。在这样的信息流中，主流媒体如何借助标题吸引受众？本文以2019年至2026年中央媒体在抖音发布的新闻视频文案为研究对象，结合大语言模型辅助编码与监督式机器学习，测量标题的情绪强度，并识别标题是否引导受众追问某项事实却未给出答案。研究按月追踪情绪表达与信息缺口的使用情况，采用负二项回归考察两种策略与视频累计点赞量的关系。结果显示，标题的平均情绪强度总体下降，信息缺口的使用比例相对稳定，两种策略共同使用的比例有所下降。标题的情绪强度与点赞量呈显著正相关。情绪强度较低时，有无信息缺口的文案在预期点赞量上差异不显著。情绪强度较高时，含有信息缺口的文案对应的预期点赞量显著更高。这一发现提示，新闻编辑在评估标题的互动表现时，还需审视标题披露的事实能否支撑其情绪评价。
+\cnkeywords{主流媒体；标题党；情绪强度；信息缺口；抖音；新闻伦理}
+\end{cnabstract}
+
+\begin{enabstract}
+\hyphenpenalty=10000
+Viewers scrolling through Douyin can watch a news video without clicking on a headline. How do mainstream news outlets use headlines to attract attention in this setting? This study examines captions that national Chinese news outlets posted with their Douyin videos from 2019 to 2026. We treat each caption as a headline and combine large language model annotation with supervised machine learning to measure emotional intensity and identify information gaps. We code a gap when a caption draws attention to a specific fact but leaves the reader's question about that fact unanswered. We track both strategies over time, giving each outlet equal weight in the monthly averages, and use negative binomial regression to examine how they relate to the cumulative number of likes a video receives. Average emotional intensity declined over the study period. The share of captions containing an information gap remained relatively stable, while the share combining both strategies fell. More emotionally intense captions were associated with significantly more likes. The association between information gaps and likes depended on emotional intensity. At lower intensity, the difference in expected likes between videos with and without an information gap was not statistically significant. At higher intensity, videos whose captions contained an information gap had a significantly higher predicted like count. These findings highlight an editorial question that engagement metrics alone cannot answer. When a headline invites a strong emotional response, does it give viewers enough factual information to judge the event for themselves?
+\enkeywords{mainstream media; clickbait; emotional intensity; information~gaps; Douyin; journalism~ethics}
+\end{enabstract}
+\setlength{\intextsep}{10bp plus 2bp minus 2bp}
+\captionsetup[figure]{belowskip=4bp}
+\renewcommand{\arraystretch}{1.12}
+
+\thesiscontents
+\thesislists
+
+\thesisintro
+
+随着数字化转型不断重塑全球新闻业，中国主流媒体逐渐将新闻生产实践延伸至社交媒体平台，近年来，以抖音为代表的短视频平台成为公众获取日常新闻的重要渠道\thesiscite{ref01}。相较于微信公众号为代表的文本模态新闻消费在很大程度上依赖用户主动点击单篇文章，图像与短视频平台通过算法推荐将新闻嵌入连续的信息流中，用户往往在浏览其他内容的过程中偶然接触新闻\thesiscite{ref03}。这种新闻消费方式的变化使主流媒体深陷同娱乐等其他内容板块的注意力竞争。
+
+在以注意力为导向的数字新闻环境中，新闻媒体逐渐调整其标题制作策略以提高新闻内容的可见度。标题党由此广泛出现于不同的新闻媒体系统中\thesiscite{ref04}，新闻生产者通常借助情绪化的语言增强标题的吸引力，或通过隐去部分信息激发读者的好奇心。尽管标题党长期以来与黄色新闻和煽情主义等带有负面评价的新闻实践相关联，但已有研究发现此类策略已经广泛渗透至中国数字新闻生产之中，逐渐成为中国主流媒体日常\mbox{新闻生产的一部分}\thesiscite{ref02}。
+
+然而，随着标题党逐渐融入主流媒体的日常新闻生产，其所涉及的新闻专业伦理问题也变得更加复杂。在传统新闻实践中，情绪表达并不必然违背新闻专业主义。即使在获得普利策新闻奖的报道中，记者也会系统性地运用情绪表达来增强新闻叙事的感染力\thesiscite{ref08}。同样，受限于标题的篇幅，新闻生产者往往需要对报道中的事实信息进行选择性呈现。然而鉴于其对于读者的注意力调动与情绪唤起的随意，此类通过夸张修辞，情绪化表达，模糊指称和刻意留下信息缺口的标题设置，多少受到了社会指摘。非常显然的是，其标题设置应归咎于如今的注意力经济系统，然而时至今日，标题党的传播效应究竟如何，尚待进一步考察。
+
+\Needspace*{4\baselineskip}
+既有研究已经围绕标题党的识别及其传播效果展开了广泛讨论，其中信息缺口与情绪强度被广泛认为是标题党的两大核心特征，并常被结合起来考察二者如何影响用户参与。然而，对于这两种策略如何在中国主流媒体的短视频新闻生产中演变，以及二者的共同使用能否获得额外的受众互动，现有研究仍缺乏充分的纵向考察。其次，中国主流媒体从业者，是否在以视觉为主的平台同样采取与微信公众号等文本传播媒介相同的标题设置策略，尚不可知。
+
+基于此，本文以中国主流媒体在抖音平台发布的新闻短视频文案为研究对象开展纵向分析。本文首先考察新闻文案情绪强度与信息缺口型标题党使用频率的历时变化，以揭示主流媒体注意力获取策略的演变。在解释性分析中，本文进一步考察两种策略与受众互动表现之间的关联，并引入情绪强度作为调节变量，探究不同情绪表达程度下信息缺口与受众互动之间的关系。通过上述研究，本文试图描述中国媒体的标题策略使用情况，以及对于其策略的传播效果进行初步分析。
+
+\chapter{理论背景与研究问题}
+
+在传统新闻生产中，新闻标题通常承担着概括报道核心内容的功能，使读者能够在有限的时间内判断新闻与自身的相关性，随着新闻消费逐渐向数字平台转移，用户在接触完整报道之前往往需要从大量新闻中作出选择，标题在吸引受众注意力方面的作用也随之增强。在这一过程中，新闻媒体开始通过调整标题中的信息呈现方式，提高新闻内容被受众选择的可能性\thesiscite{ref09}。
+
+与此同时，社交媒体的互动指标为新闻机构提供了持续观察受众偏好的机会，使此前新闻内容所获得的互动反馈能够参与后续的编辑决策，例如对德国37家传统新闻媒体长达54个月的追踪研究发现，标题党内容所获得的点赞与分享能够预测媒体随后对标题党策略的使用。然而，随着标题党在媒体发文中所占比例的增加，受众互动呈现出先上升后下降的变化趋势\thesiscite{ref12}。类似地，在中国主流媒体的数字化转型过程中，标题党在微信公众号中的使用比例经历了早期的快速增长，此后逐渐回落并趋于稳定\thesiscite{ref07}。
+
+尽管既有研究通常通过多种语言特征综合识别标题党，不同标题策略在新闻生产中的演变过程却未必一致。部分研究开始区分借助情绪唤醒吸引受众的标题与通过保留关键信息激发好奇心的标题，针对美国新闻媒体的研究发现，原生数字媒体较传统媒体更倾向于使用激发受众愤怒的标题，但两类媒体在信息诱导型标题的使用上并未表现出显著差异\thesiscite{ref06}。另一项针对中国微信健康传播内容的研究进一步将情绪强度与信息缺口归纳为标题党的两个核心特征，并分别考察了二者与受众参与行为之间的关系\thesiscite{ref11}。
+
+考虑到抖音用户在浏览信息流时能够直接接触视频内容，新闻媒体通过标题保留关键信息的必要性可能有所降低，而借助情绪表达突出新闻事件意义的做法仍可能具有吸引受众注意的价值。随着主流媒体逐渐适应短视频平台的新闻生产环境，这两种标题策略是否呈现出不同的演变趋势，仍有待进一步考察。据此，本文提出以下研究问题。
+
+\researchquestion{RQ1}{中国主流媒体抖音新闻标题的情绪强度与信息缺口的使用频率如何随时间演变？}
+
+根据信息缺口理论，当个体意识到已有知识与期望获得的信息之间存在差距时，便可能产生好奇心，并通过进一步的信息搜寻填补这一缺口\thesiscite{ref13}。在新闻标题中，新闻生产者可以通过前指表达使读者意识到某项具体事实的存在，同时将其内容保留至后续报道，从而增强读者继续阅读的意愿\thesiscite{ref05}。然而新闻标题所激发的好奇心能否进一步转化为受众互动，既有研究呈现出较为复杂的结果。例如能够引发突出疑问的新闻标题通常获得更多阅读，但文章阅读量与读者点赞比例之间却存在微弱的负相关关系\thesiscite{ref14}，针对事实核查视频的研究同样发现，视频封面中标题党特征的出现与较低的点赞量相关\thesiscite{ref15}。
+
+相较于信息缺口所激发的好奇心，新闻中的情绪表达可能通过提高受众的心理唤醒水平促进信息传播\thesiscite{ref16}。比较显然的是，具备情绪唤起能力的内容更以使得唤起情动以加速传播，然而在视觉平台之上，其文本的情绪设置，是否能得到在文本平台上一致显著的传播效能？
+
+据此，本文提出研究问题二，即
+\researchquestion{RQ2}{中国主流媒体抖音新闻标题的情绪强度与信息缺口分别与视频点赞量存在怎样的关联？}
+
+虽情绪表达与信息缺口具有不同的注意力获取机制，但新闻媒体在实际的标题制作过程中往往可以同时采用这两种策略，以作为标题党吸引读者。例如保留人物具体行为的信息，同时通过情绪评价提示受众这一行为所具有的意义。根据信息缺口理论，个体对未知信息的好奇程度在一定程度上取决于其对该信息重要性的判断。当新闻标题尚未披露完整事实时，强烈的情绪表达可能提高受众对后续信息价值的预期，从而强化信息缺口与受众参与之间的关联\thesiscite{ref17}。
+
+另一方面，情绪表达程度的提高也可能使标题中刻意保留信息的做法更加容易被受众察觉。说服知识模型认为，个体能够依据既有经验识别信息传播者的说服意图，并相应调整自身对信息的评价\thesiscite{ref18}。针对标题党的实验研究发现，当读者感知到新闻发布者试图通过标题操纵其行为时，便可能降低对信息来源的信任，进而削弱分享新闻的意愿\thesiscite{ref19}。
+
+对于承担公共信息传播职责的主流媒体而言，过度依赖情绪化的标题可能使新闻报道中的主观评价逐渐超出事实本身所能支持的程度。尤其是当媒体在隐去关键信息的同时使用强烈的情绪表达时，受众可能在充分了解事件之前便接触到媒体预设的价值判断。长期使用此类标题还可能使受众对情绪化表达产生疲劳\thesiscite{ref20}，并逐渐削弱其对新闻媒体专业性与可信度的评价\thesiscite{ref10}。
+
+尽管新闻媒体采用标题党策略的主要动机在于吸引受众注意，其所带来的传播收益却可能随着使用程度的提高而逐渐减弱。如果在保留关键信息的同时强化情绪表达并未带来额外的受众互动，主流媒体便可能在承担新闻专业伦理风险的同时，未能获得预期的传播回报。因此，考察不同情绪强度下信息缺口与受众互动之间的关系，能够为新闻机构评估现有标题制作策略的实际价值提供经验依据，进而帮助新闻编辑在追求传播效果的过程中审慎把握情绪表达与信息披露的尺度。因此，\mbox{本文提出问题三，即}\nopagebreak
+
+\researchquestion{RQ3}{情绪强度如何调节中国主流媒体抖音新闻标题中信息缺口与视频点赞量之间的关系？}
+
+\chapter{研究方法}
+
+\section{样本与数据收集}
+
+考虑到中国主流媒体在行政层级与受众覆盖范围上的差异，本文拟选取7家中央级媒体作为目标样本，分别选取其对应的官方认证账号。
+
+本文利用Python编写了一个数据采集程序，直接从各媒体的抖音公开主页获取历史发布记录，并以单条视频为分析单位，将视频发布时所附的文字描述作为新闻标题的操作化载体。在时间层面上，本文选取了七家媒体均具有连续发布记录的2019年1月至2026年11月作为研究窗口。经过去重，剔除文案缺失，疑似截断或仅包含话题标签的作品后，最终获得186,284条有效视频标题。
+
+\begin{table}[H]
+  \centering
+  \caption{七家中央媒体抖音文案的样本分布与描述统计}\label{tab:sample}
+  \lzsize{10.5}{15}
+  \setlength{\tabcolsep}{4bp}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+    \toprule
+    \multirow{2}{*}{媒体} & \multicolumn{1}{c}{\multirow{2}{*}{文案总数}}
+      & \multicolumn{2}{c}{累计点赞数}
+      & \multicolumn{1}{c}{情绪强度}
+      & \multicolumn{2}{c}{信息缺口} \\
+    \cmidrule(lr){3-4}\cmidrule(l){6-7}
+    & & \multicolumn{1}{c}{有记录数} & \multicolumn{1}{c}{中位数}
+      & \multicolumn{1}{c}{均值} & \multicolumn{1}{c}{文案数} & \multicolumn{1}{c}{占比（\%）} \\
+    \midrule
+    人民日报   & 12,668  & 12,477  & 814,000 & 0.406 & 814    & 6.43 \\
+    新华社     & 50,099  & 48,208  & 15,000  & 0.251 & 3,809  & 7.60 \\
+    央视新闻   & 18,838  & 18,431  & 372,000 & 0.341 & 1,475  & 7.83 \\
+    光明日报   & 8,719   & 8,701   & 20,000  & 0.323 & 637    & 7.31 \\
+    经济日报   & 11,787  & 11,775  & 334     & 0.175 & 1,827  & 15.50 \\
+    中国青年报 & 27,179  & 27,136  & 20,000  & 0.401 & 1,035  & 3.81 \\
+    中国新闻网 & 56,994  & 56,861  & 1,744   & 0.220 & 4,499  & 7.89 \\
+    \midrule
+    合计       & 186,284 & 183,589 & 10,000  & 0.282 & 14,096 & 7.57 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\section{数据生成过程}
+
+借鉴既有研究对标题党策略的概念划分，本文分别测量新闻标题中的情绪强度与信息缺口。考虑到相同的语言形式在不同新闻语境中可能承担不同的表达功能，本文结合大语言模型辅助编码与监督式机器学习，对新闻标题进行语义识别\thesiscite{ref21}。
+
+参考既有新闻短视频研究\thesiscite{ref22}，本文采用四级量表进行编码，以界定新闻标题通过语言表达所呈现的情绪程度。其中，0表示未呈现明确的情绪表达，1表示温和的情绪评价，2表示明确的情绪表达，3表示通过持续或反复强化的措辞呈现强烈情绪\thesiscite{ref23}。情绪强度的判断依据标题本身的语言表达，事件的严重程度不直接作为评分依据。模型输出各等级的预测概率，并以其加权期望值构建了一个取值范围为0至1的连续变量。同时根据信息缺口理论，新闻标题可以通过突出尚未揭晓的事实激发受众的好奇心，因此本文将信息缺口操作化为二分类变量。当标题明确引导受众关注某项具体信息，但完整阅读文案后仍无法获得相应答案时，编码为1，否则编码为0。最后，将页面可见的点赞数作为传播效果指标\thesiscite{ref24}。
+
+考虑到样本规模较大，本文采用监督式机器学习方法对新闻标题进行自动编码。首先按照媒体账号与发布月份进行分层抽样，利用大语言模型对抽取的新闻标题进行两轮独立编码，并以此构建训练数据集。随后，基于已编码样本训练机器学习模型，分别识别新闻标题的情绪强度与信息缺口。在信息缺口识别中，另由 Codex 对模型筛选出的部分无问号文案进行复核。表\,\ref{tab:training}\,报告两项编码在独立盲样中的验证结果。
+
+\begin{table}[H]
+  \centering
+  \caption{编码流程在独立盲样中的整体表现}\label{tab:training}
+  \lzsize{10.5}{15}
+  \setlength{\tabcolsep}{0pt}
+  \begin{tabular}{cccc}
+    \toprule
+    \multicolumn{2}{c}{情绪强度（\(n = 616\)）} & \multicolumn{2}{c}{信息缺口（\(n = 3{,}360\)）} \\
+    \cmidrule(r){1-2}\cmidrule(l){3-4}
+    \makebox[.30\linewidth]{验证指标} & \makebox[.20\linewidth]{结果} & \makebox[.30\linewidth]{验证指标} & \makebox[.20\linewidth]{结果} \\
+    \midrule
+    线性加权 \(\kappa\) & 0.644 & 精确率 & 0.790 \\
+    平均绝对误差 & 0.112 & 召回率 & 0.826 \\
+    Pearson 相关系数 & 0.824 & 正类 F1 & 0.808 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{数据分析方法}
+
+为回答RQ1，本文分别计算七家媒体每月新闻标题的平均情绪强度与信息缺口使用比例，并对各媒体的结果进行等权平均。参考既有研究，本文采用Mann–Kendall趋势检验考察两种标题策略的使用情况随时间发生的变化。
+
+为回答RQ2，本文采用负二项回归分析，考察新闻标题的情绪强度与信息缺口分别同视频点赞量之间的关系。考虑到不同媒体的传播能力及新闻内容本身的差异，本文在分析中控制了媒体账号与发布时间，同时纳入新闻议题、标题长度及情感效价作为控制变量。
+
+为回答RQ3，本文进一步引入情绪强度与信息缺口的交互项，考察随着新闻标题情绪强度的提高，信息缺口与视频点赞量之间的关系是否发生变化。
+
+\chapter{结果}
+\setlength{\intextsep}{8bp plus 1bp minus 1bp}
+
+\section{标题党使用的历时演变}
+
+图\,\ref{fig:trends}\,呈现了2019年至2026年间中国主流媒体新闻标题情绪强度与信息缺口使用比例的变化趋势。比较各年1月至11月的同期数据可以发现，新闻标题的平均情绪强度由2019年的0.465逐渐下降至2023年的0.265，此后虽有所回升，但总体仍呈现显著的下降趋势。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.98\linewidth]{论文图表/图1_标题策略的历时变化.pdf}
+  \caption{七家中央媒体抖音文案情绪强度与信息缺口占比的月度变化}\label{fig:trends}
+\end{figure}
+
+相比之下，信息缺口的使用比例在研究期间内维持相对稳定，历年同期占比介于6.85\%至10.05\%之间。虽然其方向性变化并不显著。然而，两种策略共同使用的比例则由2019年的5.93\%下降至2026年的3.29\%，呈现显著的下降趋势（\mbox{\(p < 0.001\)}）。
+
+\Needspace{10\baselineskip}
+\section{不同标题党策略的传播表现}
+
+负二项回归结果显示（表\,\ref{tab:regression}），新闻标题的情绪强度与视频点赞量呈显著正相关（\mbox{\(B = 0.339\)}，\mbox{\(p < 0.001\)}）。在其他条件保持不变的情况下，情绪强度每提高一个等级，视频的预期点赞量高出40.3\%。然而，信息缺口的使用与视频点赞量之间并未表现出显著关联（\mbox{\(p = 0.994\)}），足见在视觉媒体平台，通过文本层面的标题党设置并不能很好地吸引读者。
+
+\begin{table}[H]
+  \centering
+  \caption{标题策略与累计点赞数的负二项回归结果}\label{tab:regression}
+  \lzsize{10.5}{15}
+  \setlength{\tabcolsep}{4bp}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+    \toprule
+    \multirow{2}{*}{变量} & \multicolumn{3}{c}{模型 1\quad 主效应}
+       & \multicolumn{3}{c}{模型 2\quad 交互效应} \\
+    \cmidrule(lr){2-4}\cmidrule(l){5-7}
+      & \multicolumn{1}{c}{\(B\)} & \multicolumn{1}{c}{聚类 SE} & \multicolumn{1}{c}{\(p\)} & \multicolumn{1}{c}{\(B\)} & \multicolumn{1}{c}{聚类 SE} & \multicolumn{1}{c}{\(p\)} \\
+    \midrule
+    情绪强度 & 0.339 & 0.026 & \(<0.001\) & 0.328 & 0.026 & \(<0.001\) \\
+    信息缺口 & 0.0003 & 0.048 & 0.994 & 0.065 & 0.052 & 0.217 \\
+    情绪强度 \(\times\) 信息缺口 & \multicolumn{1}{c}{—} & \multicolumn{1}{c}{—} & \multicolumn{1}{c}{—} & 0.232 & 0.063 & \(<0.001\) \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+进一步纳入交互项后，情绪强度与信息缺口之间呈现显著的正向交互作用（\mbox{\(p < 0.001\)}）。如图\,\ref{fig:interaction}\,所示，当情绪强度为\(1/3\)时，使用信息缺口的新闻标题所对应的预期点赞量高出6.7\%，但差异并不显著（\mbox{\(p = 0.217\)}）。当情绪强度提高至\(2/3\)时，这一差异扩大至34.6\%（\mbox{\(p = 0.003\)}）。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.84\linewidth]{论文图表/图2_情绪强度与信息缺口的交互效应.pdf}
+  \caption{不同情绪强度下有无信息缺口文案的预测累计点赞数}\label{fig:interaction}
+\end{figure}
+
+这一结果表明，信息缺口的传播表现与新闻标题的情绪表达程度密切相关。值得注意的是，尽管两种策略的共同使用在较高情绪强度下表现出一定的传播优势，其使用比例却在研究期间内逐渐下降。
+
+\chapter{讨论}
+
+既有研究发现，随着中国主流媒体数字化转型的深入，标题党在微信公众号中的使用逐渐回落，本研究在一定程度上同其保持一致，即在抖音平台上，主流媒体新闻标题的情绪强度显著下降，而信息缺口的使用则保持相对稳定。考虑到新闻标题本身承担着吸引受众注意的功能，这一变化可能反映了主流媒体在适应短视频平台传播逻辑的过程中，对情绪化新闻表达的使用趋于审慎。
+
+值得注意的是，尽管情绪表达与信息缺口的共同使用比例逐渐下降，在情绪强度较高的新闻标题中，信息缺口仍表现出一定的传播优势。这一发现揭示了数字新闻生产中传播激励与新闻专业伦理之间可能存在的张力。当新闻媒体在尚未披露关键事实的情况下便赋予事件强烈的情绪评价时，受众据以形成独立判断的事实依据便相对有限，而此类表达所获得的互动回报又可能鼓励新闻生产者延续这一做法。
+
+然而，本研究并未发现单独使用信息缺口能够获得显著的传播优势。这某种程度上似乎意味着，新闻媒体未必需要通过刻意隐去关键事实来维持新闻的吸引力——因而尽量减少公众对于标题党的接触，以保持主流媒体的公信力。尤其是在新闻标题已经具有较强情绪倾向的情况下，新闻编辑更应审慎考察标题所披露的事实是否足以支撑其情绪评价，避免将受众互动表现作为判断标题制作质量的主要依据。
+
+\thesisreferences
+\input{论文附录/论文附录.tex}
+\end{document}

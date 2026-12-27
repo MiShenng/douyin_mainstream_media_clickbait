@@ -1,0 +1,428 @@
+% !TeX program = xelatex
+% !BIB program = biber
+% APA 7th Edition English Manuscript
+% Compile with: latexmk -xelatex -jobname=clickbait_douyin_apa_en main_en.tex
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage[american]{babel}
+\usepackage{csquotes}
+\usepackage{fancyhdr}
+\usepackage[backend=biber,style=apa,sorting=nyt,doi=true,isbn=false,url=false]{biblatex}
+\DeclareLanguageMapping{american}{american-apa}
+\addbibresource{references.bib}
+\usepackage[hidelinks]{hyperref}
+
+\setmainfont{Times New Roman}
+\doublespacing
+\raggedright
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+
+% APA 7th page header: page number flush right
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% APA 7th heading levels
+% Level 1: Centered, Bold, Title Case
+\titleformat{\section}[block]{\normalfont\normalsize\bfseries\centering}{}{0pt}{}
+\titlespacing{\section}{0pt}{0pt}{0pt}
+% Level 2: Flush Left, Bold, Title Case
+\titleformat{\subsection}[block]{\normalfont\normalsize\bfseries\raggedright}{}{0pt}{}
+\titlespacing{\subsection}{0pt}{0pt}{0pt}
+
+% APA 7th table & figure captions (Bold number on line 1, Italic title on line 2)
+\DeclareCaptionLabelSeparator{apanewline}{\par\vspace{2pt}}
+\captionsetup[table]{
+  position=top,
+  format=plain,
+  labelfont=bf,
+  textfont=it,
+  labelsep=apanewline,
+  justification=raggedright,
+  singlelinecheck=false,
+  aboveskip=6pt,
+  belowskip=6pt
+}
+\captionsetup[figure]{
+  position=top,
+  format=plain,
+  labelfont=bf,
+  textfont=it,
+  labelsep=apanewline,
+  justification=raggedright,
+  singlelinecheck=false,
+  aboveskip=6pt,
+  belowskip=6pt
+}
+
+\newcommand{\apatablenote}[1]{%
+  \par\vspace{4pt}{\raggedright\setstretch{1.15}\small\noindent\textit{Note.} #1\par}%
+}
+
+% APA 7th bibliography formatting
+\renewcommand*{\bibfont}{\normalsize\raggedright}
+\setlength{\bibhang}{0.5in}
+\setlength{\bibitemsep}{0pt}
+\AtBeginBibliography{\interlinepenalty=10000}
+\defbibheading{apareferences}{\section*{#1}}
+
+% Research question block
+\newcommand{\rqitem}[2]{%
+  \par\vspace{4pt}\begingroup
+  \noindent\hangindent=0.5in\hangafter=1
+  \hspace*{0.5in}\textbf{#1:} #2\par
+  \endgroup\vspace{4pt}%
+}
+
+\hypersetup{
+  pdftitle={Clickbait Strategies and Audience Engagement in Short-Video News: A Longitudinal Analysis of Chinese Mainstream Media on Douyin},
+  pdfauthor={Zihao Li}
+}
+
+\begin{document}
+\frenchspacing
+
+% ======================== APA 7TH TITLE PAGE ========================
+\thispagestyle{fancy}
+\vspace*{0.8in}
+\begingroup
+
+\begin{center}
+{\bfseries
+Clickbait Strategies and Audience Engagement in Short-Video News:\\
+A Longitudinal Analysis of Chinese Mainstream Media on Douyin\par}
+
+\vspace{\baselineskip}
+Zihao Li\par
+School of Journalism and Communication, Lanzhou University\par
+
+\end{center}
+\endgroup
+\vfill
+\clearpage
+
+% ======================== APA 7TH ABSTRACT PAGE ========================
+\section*{Abstract}
+\noindent Viewers scrolling through Douyin can watch a news video without clicking on a headline. How do mainstream news outlets use headlines to attract attention in this setting? This study examines captions that national Chinese news outlets posted with their Douyin videos from 2019 to 2026. We treat each caption as a headline and combine large language model annotation with supervised machine learning to measure emotional intensity and identify information gaps. We code a gap when a caption draws attention to a specific fact but leaves the reader's question about that fact unanswered. We track both strategies over time, giving each outlet equal weight in the monthly averages, and use negative binomial regression to examine how they relate to the cumulative number of likes a video receives. Average emotional intensity declined over the study period. The share of captions containing an information gap remained relatively stable, while the share combining both strategies fell. More emotionally intense captions were associated with significantly more likes. The association between information gaps and likes depended on emotional intensity. At lower intensity, the difference in expected likes between videos with and without an information gap was not statistically significant. At higher intensity, videos whose captions contained an information gap had a significantly higher predicted like count. These findings highlight an editorial question that engagement metrics alone cannot answer. When a headline invites a strong emotional response, does it give viewers enough factual information to judge the event for themselves?
+
+\indent\textit{Keywords:} clickbait, emotional intensity, information gaps, Douyin, journalism ethics
+\clearpage
+
+% ======================== MAIN TEXT (INTRODUCTION) ========================
+\section*{Clickbait Strategies and Audience Engagement in Short-Video News: A Longitudinal Analysis of Chinese Mainstream Media on Douyin}
+
+Chinese news organizations increasingly publish their reporting on social media. Short-video platforms such as Douyin have become an important source of daily news \parencite{ref01}. On WeChat, readers generally have to open an article to read it. On Douyin, the recommendation algorithm places news videos in a continuous feed. People scrolling through other content may encounter a news story without looking for one \parencite{ref03}. News outlets therefore compete directly with entertainment and other content for viewers' attention.
+
+News outlets have adapted their headlines to this competition. Across media systems, two common clickbait strategies are to use emotionally charged language to draw readers in and to withhold a detail that might arouse their curiosity \parencite{ref04}. Although critics have long associated clickbait with yellow journalism and sensationalism, these strategies have become part of everyday digital news production at mainstream outlets in China \parencite{ref02}.
+
+Their routine use raises a difficult ethical question. Journalists can use emotion in ways consistent with professional standards. Even Pulitzer Prize winners draw on emotion to make their accounts more compelling \parencite{ref08}. Space constraints also force editors to choose which facts to include in a headline. Criticism centers on the use of exaggeration, vague references, and deliberate omissions to steer readers' attention and elicit a particular response. How much engagement these practices attract on short-video platforms remains unclear.
+
+Studies of clickbait often examine emotional intensity and information gaps together. We know less about how the use of each strategy has changed in Chinese short-video journalism or whether combining the two attracts more audience interaction. Reporters who write for a video feed may also make different choices from those writing for text-based platforms such as WeChat.
+
+We examine the captions that Chinese mainstream news outlets publish with Douyin videos. We first trace changes in emotional intensity and the frequency of information gaps. We then ask how each feature relates to video likes and whether the association between information gaps and likes varies with emotional intensity.
+
+\section{Theoretical Background and Research Questions}
+
+A headline summarizes a story so that readers can quickly judge its relevance. Online, readers often choose among many stories before opening any of them. The details editors reveal in a headline can influence which story a reader selects \parencite{ref09}.
+
+Social media metrics allow editors to see how audiences respond to earlier posts and to use that feedback in subsequent decisions. A study that followed 37 German legacy news outlets for 54 months found that likes and shares on clickbait posts predicted how often an outlet would use clickbait later. As the proportion of clickbait posts grew, engagement initially rose and then fell \parencite{ref12}. On WeChat, Chinese mainstream outlets rapidly increased their use of clickbait early on. It later declined and leveled off \parencite{ref07}.
+
+A single measure of clickbait can obscure differences between strategies. Some headlines seek to evoke an emotion, while others invite readers to supply a missing fact. In the United States, digital-native outlets used anger-provoking headlines more often than legacy outlets did. The two groups used headlines that withheld information at similar rates \parencite{ref06}. A study of health communication on WeChat likewise distinguished emotional intensity from information gaps and examined how each related to audience engagement \parencite{ref11}.
+
+On Douyin, viewers can see the footage as they scroll. Editors may have less reason to leave a key fact out of a caption, even as emotional language helps them signal why an event matters. This difference raises our first question.
+
+\rqitem{RQ1}{How have emotional intensity and the prevalence of information gaps changed over time in Chinese mainstream media's Douyin news captions?}
+
+Information-gap theory holds that people become curious when they notice a gap between what they know and what they want to know. They may then seek information to close that gap \parencite{ref13}. A headline can signal that a specific fact exists while leaving its disclosure to the story itself. This use of forward reference can encourage readers to continue \parencite{ref05}. Whether curiosity also prompts people to interact with a story is less clear. Headlines that raise a salient question tend to attract more readers, yet readership is weakly and negatively correlated with the proportion of readers who like an article \parencite{ref14}. In a study of fact-checking videos on Douyin, videos with clickbait cues on their covers received fewer likes \parencite{ref15}.
+
+Emotional language may encourage sharing by increasing arousal \parencite{ref16}. Much of the evidence concerns written stories. Does the language of a caption have a similar association with engagement when viewers can see the event unfold on screen?
+
+\rqitem{RQ2}{How do emotional intensity and the presence of an information gap each relate to the number of likes a news video receives on Douyin?}
+
+Editors can combine the two strategies. A caption might praise a person's actions while leaving viewers to wonder what the person did. According to information-gap theory, the intensity of curiosity depends in part on how important the missing information seems. A strong emotional judgment may lead viewers to expect a consequential revelation and make them more likely to engage with a post that leaves a question open \parencite{ref17}.
+
+Strong emotion may also make a deliberate omission easier to spot. The persuasion knowledge model suggests that people draw on experience to recognize attempts to persuade them and adjust their judgments accordingly \parencite{ref18}. Experimental studies of clickbait suggest that readers who think a headline is trying to manipulate them may lose trust in the source and become less willing to share the story \parencite{ref19}.
+
+For news outlets with a duty to inform the public, the risk is that an emotional judgment in a headline goes beyond the available facts. When a caption withholds key details, readers encounter the outlet's interpretation before they have the information to make up their own minds. Repeated exposure to highly emotional headlines may tire audiences \parencite{ref20} and weaken their confidence in the outlet's professionalism and credibility \parencite{ref10}.
+
+Editors may incur these risks with little additional engagement to show for them. Estimating how the association between information gaps and likes varies with emotional intensity can help editors weigh the value of attracting attention against the cost of withholding information.
+
+\rqitem{RQ3}{How does emotional intensity moderate the association between information gaps in news captions and video likes on Douyin?}
+
+\section{Method}
+
+\subsection{Sample and Data Collection}
+
+We selected the verified Douyin accounts of seven Chinese news outlets with national reach. These were \textit{People's Daily}, Xinhua News Agency, CCTV News, \textit{Guangming Daily}, \textit{Economic Daily}, \textit{China Youth Daily}, and China News Service.
+
+We used Python to collect public posts from each outlet's Douyin profile. The unit of analysis was a video, and we treated its caption as the headline. All seven accounts posted every month from January 2019 through November 2026, yielding 95 months of observations for each outlet. We removed duplicate video IDs and excluded captions that were missing, appeared to be truncated, or consisted entirely of hashtags. The final sample comprised 186,284 videos (Table~\ref{tab:sample}).
+
+\begin{table}[H]
+  \setstretch{1.15}
+  \caption{Douyin News Captions and Cumulative Likes by Outlet}
+  \label{tab:sample}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+    \toprule
+    \multirow{2}{*}{Outlet} & \multirow{2}{*}{Captions}
+      & \multicolumn{2}{c}{Cumulative Likes}
+      & \multicolumn{1}{c}{Intensity}
+      & \multicolumn{2}{c}{Information Gap} \\
+    \cmidrule(lr){3-4}\cmidrule(l){6-7}
+    & & \multicolumn{1}{c}{Valid $n$} & \multicolumn{1}{c}{Median}
+      & \multicolumn{1}{c}{Mean} & \multicolumn{1}{c}{Count} & \multicolumn{1}{c}{Share (\%)} \\
+    \midrule
+    \textit{People's Daily}    & 12,668  & 12,477  & 814,000 & 0.406 & 814    & 6.43 \\
+    Xinhua News Agency         & 50,099  & 48,208  & 15,000  & 0.251 & 3,809  & 7.60 \\
+    CCTV News                  & 18,838  & 18,431  & 372,000 & 0.341 & 1,475  & 7.83 \\
+    \textit{Guangming Daily}   & 8,719   & 8,701   & 20,000  & 0.323 & 637    & 7.31 \\
+    \textit{Economic Daily}    & 11,787  & 11,775  & 334     & 0.175 & 1,827  & 15.50 \\
+    \textit{China Youth Daily} & 27,179  & 27,136  & 20,000  & 0.401 & 1,035  & 3.81 \\
+    China News Service         & 56,994  & 56,861  & 1,744   & 0.220 & 4,499  & 7.89 \\
+    \midrule
+    Total                      & 186,284 & 183,589 & 10,000  & 0.282 & 14,096 & 7.57 \\
+    \bottomrule
+  \end{tabular*}
+  \apatablenote{The sample covers January 2019 through November 2026. Emotional intensity ranges from 0 to 1. The percentages use all captions from the corresponding outlet as the denominator.}
+\end{table}
+
+\subsection{Measures and Coding}
+
+We measured two features of clickbait separately \parencite{ref21}. Because the same words or punctuation can serve different purposes in different news stories, we combined annotation by a large language model (LLM) with supervised learning.
+
+Following earlier research on short-video news \parencite{ref22}, we used a four-point scale to code emotional intensity \parencite{ref23}. A score of 0 indicated no overt emotion, 1 a mild evaluation, 2 an explicit expression of emotion, and 3 strong emotion conveyed through sustained or repeated emphasis. Coders assessed the wording of the caption independently of the severity of the event. We divided the expected score from the classifier's four predicted probabilities by 3 to obtain an intensity measure ranging from 0 to 1.
+
+We coded an information gap as present (1) if a caption drew attention to a specific fact but left the question about that fact unanswered, even after the reader had read the entire caption. We coded all other captions as 0. Appendix~A provides examples. Our engagement measure was the cumulative number of likes displayed for each video \parencite{ref24}.
+
+We drew a sample stratified by outlet and month of publication. Two independent rounds of LLM coding supplied the training labels for supervised models of emotional intensity and information gaps. Codex also reviewed a subset of captions that the models flagged for possible information gaps despite the absence of a question mark. Table~\ref{tab:training} reports agreement with the reference labels in two blind validation samples.
+
+\begin{table}[H]
+  \setstretch{1.15}
+  \caption{Coding Performance in Two Blind Validation Samples}
+  \label{tab:training}
+  \small
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrlr@{}}
+    \toprule
+    \multicolumn{2}{c}{Emotional Intensity ($n = 616$)} & \multicolumn{2}{c}{Information Gap ($n = 3{,}360$)} \\
+    \cmidrule(r){1-2}\cmidrule(l){3-4}
+    Measure & Value & Measure & Value \\
+    \midrule
+    Linearly weighted $\kappa$ & .644 & Precision & .790 \\
+    Mean absolute error & 0.112 & Recall & .826 \\
+    Pearson's $r$ & .824 & Positive-class $F_1$ & .808 \\
+    \bottomrule
+  \end{tabular*}
+  \apatablenote{For weighted $\kappa$, we rounded predictions to the nearest of the seven possible means of two ratings. We computed mean absolute error and Pearson's $r$ on the continuous scale. The positive class denotes a caption with an information gap.}
+\end{table}
+
+\subsection{Data Analysis}
+
+For RQ1, we calculated the monthly mean emotional intensity and the proportion of captions with an information gap for each outlet. We also calculated the proportion combining a gap with emotional expression, defined as a predicted probability above .50 for levels 1--3 combined. We averaged each measure across outlets, giving all seven equal weight. We used Mann--Kendall tests to assess trends across the 95 months and Sen's slopes to estimate annual change. We applied the Benjamini--Hochberg adjustment to the three overall tests and, separately, to the 14 outlet-level tests in Appendix~B.
+
+For RQ2, we fitted a negative binomial regression with a log link to the 183,589 videos with recorded like counts. Predictors were emotional intensity and the presence of an information gap. We controlled for outlet, publication year and month as a single categorical variable, topic, $\ln(1 + \text{caption length})$, and emotional valence. We clustered standard errors by publication month (95 clusters).
+
+For RQ3, we added an interaction between emotional intensity and the presence of an information gap. In both models, we multiplied the intensity score by 3 and subtracted 1. A one-unit increase thus represents a change of one-third on the original scale. In the interaction model, the information-gap coefficient corresponds to an intensity of $1/3$. We averaged predicted like counts over the observed distribution of the controls.
+
+\section{Results}
+
+\subsection{Changes in Headline Strategies Over Time}
+
+Figure~\ref{fig:trends} shows monthly changes in the two headline strategies. To compare years on the same basis, we calculated annual means for January through November of each year. Mean emotional intensity fell from 0.465 in 2019 to 0.265 in 2023. Despite a subsequent rebound, the trend over all 95 months was negative (Sen's slope $= -0.024$ per year, $p < .001$). Appendix~B reports results by outlet.
+
+\begin{figure}[H]
+  \caption{Monthly Emotional Intensity and Share of Captions With an Information Gap}
+  \label{fig:trends}
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/figure1_trends_en.pdf}
+  \apatablenote{Each point represents one month from January 2019 through November 2026. The seven outlets receive equal weight. Red lines show linear fits.}
+\end{figure}
+
+Across the same January--November periods, the share of captions containing an information gap ranged from 6.85\% to 10.05\%. We found no significant trend in this share ($p = .307$). The share combining an information gap with emotional expression fell from 5.93\% in 2019 to 3.29\% in 2026 ($p < .001$).
+
+\subsection{Headline Strategies and Video Likes}
+
+In Model~1 (Table~\ref{tab:regression}), emotional intensity was positively associated with cumulative video likes ($B = 0.339$, $SE = 0.026$, $p < .001$). Holding the other predictors constant, an increase of $1/3$ on the 0--1 scale was associated with 40.3\% more expected likes (incidence rate ratio $= 1.403$, 95\% CI $[1.332, 1.478]$). The association between information gaps and likes was close to zero ($B = 0.0003$, $p = .994$).
+
+\begin{table}[H]
+  \setstretch{1.15}
+  \caption{Negative Binomial Regression Models of Cumulative Video Likes}
+  \label{tab:regression}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+    \toprule
+    \multirow{2}{*}{Predictor} & \multicolumn{3}{c}{Main Effects (Model 1)}
+       & \multicolumn{3}{c}{Interaction (Model 2)} \\
+    \cmidrule(lr){2-4}\cmidrule(l){5-7}
+      & \multicolumn{1}{c}{$B$} & \multicolumn{1}{c}{$SE$} & \multicolumn{1}{c}{$p$}
+      & \multicolumn{1}{c}{$B$} & \multicolumn{1}{c}{$SE$} & \multicolumn{1}{c}{$p$} \\
+    \midrule
+    Emotional Intensity                    & 0.339  & 0.026 & $<.001$ & 0.328 & 0.026 & $<.001$ \\
+    Information Gap                        & 0.0003 & 0.048 & .994    & 0.065 & 0.052 & .217    \\
+    Intensity $\times$ Gap & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---} & 0.232 & 0.063 & $<.001$ \\
+    \bottomrule
+  \end{tabular*}
+  \apatablenote{$N = 183{,}589$. Standard errors are clustered by publication month. Both models use $3 \times \text{intensity} - 1$ and adjust for outlet, publication month, topic, $\ln(\text{caption length} + 1)$, and emotional valence.}
+\end{table}
+
+Model~2 showed a positive interaction between emotional intensity and information gaps ($B = 0.232$, $SE = 0.063$, $p < .001$). At an intensity of $1/3$, videos whose captions contained a gap had 6.7\% more expected likes than those whose captions did not. This difference was not statistically significant ($p = .217$). At an intensity of $2/3$, the difference rose to 34.6\% ($p = .003$), as Figure~\ref{fig:interaction} illustrates.
+
+\begin{figure}[H]
+  \setstretch{1.15}
+  \caption{Predicted Likes by Emotional Intensity and Information Gap}
+  \label{fig:interaction}
+  \centering
+  \includegraphics[width=0.81\linewidth]{figures/figure2_interaction_en.pdf}
+  \apatablenote{Predictions average over the observed controls. Bands show 95\% confidence intervals based on month-clustered standard errors.}
+\end{figure}
+
+The relationship between information gaps and likes thus varied with emotional intensity. Over the study period, the two strategies appeared together less often, even though their combination was associated with more likes at higher levels of intensity.
+
+\section{Discussion}
+
+Earlier research found that Chinese mainstream outlets used clickbait less frequently on WeChat after an initial period of growth \parencite{ref07}. Our results on Douyin partly echo that finding. The language of news captions became less emotionally intense, while the share of captions with an information gap remained relatively stable. As outlets adapted to short-video feeds, they may have become more selective about using emotional language to draw attention to a story.
+
+Although fewer captions combined the two strategies over time, videos with an information gap had higher predicted like counts at higher levels of emotional intensity. This pattern points to a tension between the incentive to attract engagement and the obligation to inform. A caption that strongly praises or condemns an action without describing it gives viewers an editorial judgment before they have the facts to reach their own. Higher like counts may encourage editors to keep writing such captions.
+
+Across the sample, we found no clear association between information gaps alone and video likes. Editors may therefore have little reason to withhold key facts as a routine way of attracting viewers. Providing those facts may help preserve trust in the outlet. For captions that express strong emotion, editors should ask whether the facts they disclose support the judgment they convey. A like count alone cannot answer that question.
+
+\clearpage
+\printbibliography[heading=apareferences,title={References}]
+
+% ======================== APPENDIX A ========================
+\clearpage
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\thefigure}{A\arabic{figure}}
+
+\section*{Appendix A\\News Headline Coding Manual}
+
+\begin{table}[H]
+  \setstretch{1.15}
+  \caption{Coding Emotional Intensity}
+  \label{tab:appA1}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{.18\linewidth}@{}}
+    \toprule
+    Level & Criterion & Translated Caption & Source \\
+    \midrule
+    0 (None) & Objective statement & A 6.5-magnitude earthquake struck Taitung County, Taiwan, at a focal depth of 10 km. & \href{https://www.douyin.com/video/7144353275779779870}{Xinhua}\newline 2022-09 \\\addlinespace[4pt]
+    1 (Mild) & Mild evaluation & Promising spring days ahead! After three years, China's outbound group tours hit the restart button. & \href{https://www.douyin.com/video/7197332586899836219}{CCTV News}\newline 2023-02 \\\addlinespace[4pt]
+    2 (Explicit) & Explicit emotion & Sun Yingsha wins the women's singles title at the WTT Singapore Smash---congratulations! & \href{https://www.douyin.com/video/7612268086175059254}{Xinhua}\newline 2026-03 \\\addlinespace[4pt]
+    3 (Strong) & Repeated emphasis & Eleven straight wins to celebrate National Day! The women's volleyball team's gift is awesome! Huge praise! & \href{https://www.douyin.com/video/6741998625699794179}{\textit{Economic Daily}}\newline 2019-09 \\
+    \bottomrule
+  \end{tabularx}
+  \apatablenote{The examples in Tables A1 and A2 are English translations. Each outlet name links to the original Douyin post.}
+\end{table}
+
+\clearpage
+\begin{table}[H]
+  \setstretch{1.15}
+  \caption{Coding Information Gaps}
+  \label{tab:appA2}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{.18\linewidth}@{}}
+    \toprule
+    Gap Code & Criterion & Translated Caption & Source \\
+    \midrule
+    0 (No) & Routine concision & Jiangsu Super League final penalty shootout! Taizhou defeats Nantong 4--3 to claim the championship. & \href{https://www.douyin.com/video/7567782479789051171}{\textit{Guangming Daily}}\newline 2025-11 \\\addlinespace[4pt]
+    0 (No) & Question answered & Chengdu has a ``most extravagant corridor''---just how extravagant? Its 50 meters are packed full of cured meats and sausages! & \href{https://www.douyin.com/video/6766905526925200643}{China News Service}\newline 2019-12 \\\addlinespace[4pt]
+    0 (No) & Response disclosed & Ministry of National Defense responds to U.S. threats and intimidation: We never buy into that. & \href{https://www.douyin.com/video/7385191252448365843}{\textit{People's Daily}}\newline 2024-06 \\\addlinespace[4pt]
+    1 (Yes) & Unanswered question & What is flood discharge? Where are flood storage and detention basins located? One video explains it all. & \href{https://www.douyin.com/video/7263655685718641981}{\textit{People's Daily}}\newline 2023-08 \\\addlinespace[4pt]
+    1 (Yes) & Action withheld & After a startup failure, a man became a stay-at-home dad. What his 1-year-old daughter did brought him comfort. & \href{https://www.douyin.com/video/7392031959683255588}{\textit{China Youth Daily}}\newline 2024-07 \\\addlinespace[4pt]
+    1 (Yes) & Twist withheld & A goose ``frozen'' on a lake surface has a trembling bill---plot twist ahead! & \href{https://www.douyin.com/video/7055246595113192740}{China News Service}\newline 2022-01 \\\addlinespace[4pt]
+    1 (Yes) & Response withheld & Athletes' results vary, and some individual athletes even faced criticism---official response. & \href{https://www.douyin.com/video/7063739530951560455}{China News Service}\newline 2022-02 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ======================== APPENDIX B ========================
+\clearpage
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\renewcommand{\thetable}{B\arabic{table}}
+\renewcommand{\thefigure}{B\arabic{figure}}
+
+\section*{Appendix B\\Outlet-Level Longitudinal Trends}
+
+\begin{figure}[H]
+  \caption{Monthly Mean Emotional Intensity by Outlet}
+  \label{fig:appB1}
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/figureB1_outlet_emotion_en.pdf}
+\end{figure}
+
+\begin{table}[H]
+  \setstretch{1.15}
+  \caption{Mann--Kendall Tests of Emotional Intensity by Outlet}
+  \label{tab:appB1}
+  \small
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    Media Outlet & \multicolumn{1}{c}{Annual Slope} & \multicolumn{1}{c}{$Z$} & \multicolumn{1}{c}{Raw $p$} & \multicolumn{1}{c}{BH-Adjusted $p$} \\
+    \midrule
+    \textit{People's Daily}    & $-0.0284$ & $-6.765$ & $<.001$ & $<.001$ \\
+    Xinhua News Agency         & $-0.0335$ & $-7.118$ & $<.001$ & $<.001$ \\
+    CCTV News                  & $-0.0174$ & $-5.331$ & $<.001$ & $<.001$ \\
+    \textit{Guangming Daily}   & $-0.0166$ & $-3.794$ & $<.001$ & $<.001$ \\
+    \textit{Economic Daily}    & $-0.0158$ & $-2.906$ & .004    & .006    \\
+    \textit{China Youth Daily} & $-0.0234$ & $-7.575$ & $<.001$ & $<.001$ \\
+    China News Service         & $-0.0163$ & $-5.080$ & $<.001$ & $<.001$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\clearpage
+\section*{Appendix B (continued)}
+
+\begin{figure}[H]
+  \caption{Monthly Share of Captions With an Information Gap by Outlet}
+  \label{fig:appB2}
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/figureB2_outlet_gap_en.pdf}
+\end{figure}
+
+\begin{table}[H]
+  \setstretch{1.15}
+  \caption{Mann--Kendall Tests of Information Gap Prevalence by Outlet}
+  \label{tab:appB2}
+  \small
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    Media Outlet & \multicolumn{1}{c}{Annual Slope (pp)} & \multicolumn{1}{c}{$Z$} & \multicolumn{1}{c}{Raw $p$} & \multicolumn{1}{c}{BH-Adjusted $p$} \\
+    \midrule
+    \textit{People's Daily}    & $0.000$  & $-0.019$ & .985    & .985    \\
+    Xinhua News Agency         & $-0.131$ & $-1.058$ & .290    & .369    \\
+    CCTV News                  & $+0.058$ & $0.408$  & .683    & .736    \\
+    \textit{Guangming Daily}   & $-0.474$ & $-2.022$ & .043    & .060    \\
+    \textit{Economic Daily}    & $+1.282$ & $3.260$  & .001    & .002    \\
+    \textit{China Youth Daily} & $-0.640$ & $-5.073$ & $<.001$ & $<.001$ \\
+    China News Service         & $-0.100$ & $-0.794$ & .427    & .498    \\
+    \bottomrule
+  \end{tabular*}
+  \apatablenote{Sen's slopes are in percentage points (pp) per year. Tables B1 and B2 report Benjamini--Hochberg (BH) adjustments across all 14 tests.}
+\end{table}
+
+\end{document}

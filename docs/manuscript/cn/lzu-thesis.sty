@@ -1,0 +1,249 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{lzu-thesis}[2026/12/25 LZU undergraduate thesis layout]
+% 配合 ctexbook、XeLaTeX 使用。Word 的磅对应 TeX 的 bp。
+\RequirePackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=20mm,
+  headheight=14bp,headsep=\dimexpr10mm-14bp\relax,footskip=10mm]{geometry}
+\RequirePackage{lmodern,graphicx,amsmath,booktabs,longtable,caption,fancyhdr}
+\RequirePackage[hang]{footmisc}
+\RequirePackage{needspace}
+\RequirePackage[backend=biber,style=gb7714-2015,sorting=none,
+  gbnamefmt=lowercase,maxbibnames=3,minbibnames=3,maxcitenames=3,mincitenames=3,
+  doi=false,isbn=false,eprint=false,url=false]{biblatex}
+\RequirePackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{\space}\def\qquad{\space}\def\\{}}
+
+% 黑体标题中的西文与正文使用同一字体，公式变量使用对应的斜体。
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\RequirePackage[italic,basic]{mathastext}
+
+% 按系统字库选用宋体、黑体和仿宋。
+\newcommand{\lz@wordfonts}{/Applications/Microsoft Word.app/Contents/Resources/DFonts/}
+\IfFileExists{\lz@wordfonts Simsun.ttc}
+  {\setCJKmainfont{Simsun.ttc}[Path=\lz@wordfonts,FontIndex=0,AutoFakeBold=2]}
+  {\IfFontExistsTF{Songti SC}
+    {\setCJKmainfont{Songti SC}[BoldFont=Songti SC Bold]}
+    {\IfFontExistsTF{SimSun}
+      {\setCJKmainfont{SimSun}[AutoFakeBold=2]}
+      {\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}}}
+\IfFileExists{\lz@wordfonts SimHei.ttf}
+  {\setCJKsansfont{SimHei.ttf}[Path=\lz@wordfonts,AutoFakeBold=1.6]}
+  {\IfFontExistsTF{Heiti SC}
+    {\setCJKsansfont{Heiti SC}[BoldFont=Heiti SC Medium]}
+    {\IfFontExistsTF{SimHei}
+      {\setCJKsansfont{SimHei}[AutoFakeBold=1.6]}
+      {\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}}}
+\IfFileExists{\lz@wordfonts Fangsong.ttf}
+  {\setCJKfamilyfont{lzfang}{Fangsong.ttf}[Path=\lz@wordfonts]}
+  {\IfFontExistsTF{STFangsong}
+    {\setCJKfamilyfont{lzfang}{STFangsong}}
+    {\IfFontExistsTF{FangSong}
+      {\setCJKfamilyfont{lzfang}{FangSong}}
+      {\setCJKfamilyfont{lzfang}{FandolFang-Regular.otf}}}}
+\IfFontExistsTF{方正小标宋简体}
+  {\newCJKfontfamily\lz@fixedtitle{方正小标宋简体}}
+  {\newcommand{\lz@fixedtitle}{\CJKfamily{\CJKrmdefault}}}
+
+\newcommand{\lzsize}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\linespread{1}
+\let\lz@normal\normalsize
+\renewcommand{\normalsize}{\lz@normal\lzsize{12}{20}}
+\renewcommand{\footnotesize}{\lzsize{10.5}{15}}
+\setlength{\footnotemargin}{16bp}
+\setlength{\skip\footins}{12bp plus 2bp minus 2bp}
+\setlength{\footnotesep}{5bp}
+\newcommand{\enq}[1]{{\makexeCJKinactive ``#1''}}
+\newcommand{\ensq}[1]{{\makexeCJKinactive `#1'}}
+% 英文题录允许右边缘留白，避免在词中断行或单独留下文章编号。
+\renewcommand{\footnotelayout}{%
+  \xeCJKsetup{PunctStyle=plain}\frenchspacing\spaceskip=\fontdimen2\font
+  \hyphenpenalty=10000\rightskip=0pt plus 4em
+  \parfillskip=0pt plus 1fil}
+\AtBeginDocument{%
+  \normalsize\setlength{\parindent}{2\ccwd}\setlength{\parskip}{0pt}%
+  \hypersetup{pdftitle={\TitleCN},pdfauthor={\StudentName}}}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\counterwithout{footnote}{chapter}
+\renewcommand{\thefootnote}{[\arabic{footnote}]}
+\counterwithout{equation}{chapter}
+\renewcommand{\tagform@}[1]{\maketag@@@{\normalfont\lzsize{10.5}{13}（\ignorespaces#1\unskip）}}
+\renewcommand{\bibfont}{\normalfont\lzsize{10.5}{16}}
+\setlength{\bibitemsep}{5bp}
+\setlength{\bibparsep}{0pt}
+\setlength{\biblabelsep}{10.5bp}
+\DeclareDelimFormat{titletypedelim}{\nobreak}
+% 顺序制。每次引用对应一个阿拉伯数字脚注，文末按首次出现顺序列出各文献。
+\newcommand{\thesiscite}{\footfullcite}
+
+\newcommand{\lz@page}{\normalfont\lzsize{10.5}{13}\thepage}
+\fancypagestyle{lzbody}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\lz@page}}
+\fancypagestyle{lzgrade}[lzbody]{\fancyfoot{}}
+\newcommand{\lz@head}{\normalfont\sffamily\bfseries\lzsize{16}{19.2}\centering}
+\ctexset{
+  chapter={name={第,章},number=\chinese{chapter},format=\lz@head,
+    break={\par\Needspace*{8\baselineskip}},
+    pagestyle=lzbody,aftername=\quad,beforeskip=18bp,afterskip=12bp,
+    lofskip=0pt,lotskip=0pt,afterindent=true,
+    tocline={\CTEXthechapter\protect\quad #2}},
+  section={format=\normalfont\sffamily\lzsize{14}{16.8}\raggedright,
+    aftername=\quad,beforeskip=14bp,afterskip=6bp,afterindent=true},
+  subsection={format=\normalfont\sffamily\lzsize{12}{14.4}\raggedright,
+    indent=24bp,aftername=\quad,beforeskip=12bp,afterskip=6bp,afterindent=true}
+}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% 点线和页码共用常规字重。条目字号只作用于标题，续行多缩进一个汉字。
+\newcommand{\lz@tocline}[6]{%
+  \begingroup\normalfont\lzsize{12}{20}%
+  \renewcommand{\@dotsep}{3}%
+  \renewcommand{\numberline}[1]{#4##1\quad}%
+  \@dottedtocline{#2}{#3}{#1bp}{\lzsize{#1}{20}#5\kern4bp}{#6}\endgroup}
+\renewcommand{\l@chapter}[2]{%
+  \addvspace{4bp}%
+  \lz@tocline{14}{0}{0pt}{}{\addCJKfontfeatures{AutoFakeBold=1.2}\bfseries #1}{#2}}
+\renewcommand{\l@section}{\lz@tocline{14}{1}{28bp}{}}
+\renewcommand{\l@subsection}{\lz@tocline{12}{2}{48bp}{}}
+\renewcommand{\l@figure}{\lz@tocline{14}{1}{0pt}{图}}
+\renewcommand{\l@table}{\lz@tocline{14}{1}{0pt}{表}}
+\newcommand{\lz@listtitle}[1]{%
+  \thispagestyle{empty}\phantomsection
+  \vspace*{\dimexpr24bp-\topskip\relax}{\lz@head #1\par}\vspace{18bp}}
+\newcommand{\thesiscontents}{%
+  \clearpage\pagestyle{empty}\pagenumbering{roman}%
+  \lz@listtitle{目\quad 录}\pdfbookmark[0]{目录}{lzcontents}\@starttoc{toc}}
+\newcommand{\thesislists}{%
+  \par\vspace{20bp}%
+  \phantomsection{\lz@head 图表目录\par}\vspace{14bp}%
+  \pdfbookmark[0]{图表目录}{lzlists}%
+  \@starttoc{lof}\vspace{5bp}\@starttoc{lot}\clearpage}
+
+% 封面。每行标题独立带等宽下划线，中英文视觉宽度对齐。
+\newcommand{\lz@titlealign}{%
+  \frenchspacing\centering\leftskip=0pt plus .2\linewidth\rightskip=\leftskip}
+\newcommand{\lz@ulineline}[1]{%
+  \hbox to \dimexpr\linewidth-9.2em\relax{%
+    \rlap{\rule[-5.5bp]{\dimexpr\linewidth-9.2em\relax}{0.5bp}}%
+    \hfil\strut #1\hfil}}
+\newcommand{\lz@titlerow}[2]{%
+  \noindent\makebox[9.2em][l]{\bfseries #1}\lz@ulineline{#2}\par}
+\newcommand{\lz@field}[2]{%
+  \noindent\makebox[5em][l]{#1}\underline{\makebox[10em]{\strut#2}}\par}
+\newcommand{\lz@optfield}[2]{%
+  \@ifundefined{#2}{}{%
+    \expandafter\ifx\csname #2\endcsname\@empty\else
+      \vspace{10mm}\lz@field{#1}{\csname #2\endcsname}%
+    \fi}}%
+\newcommand{\thesiscover}{%
+  \pagestyle{empty}\pagenumbering{gobble}\hypersetup{pageanchor=false}%
+  \begin{center}
+    \vspace*{16mm}
+    \includegraphics[width=62.79mm]{lzu-logo.jpg}\par
+    \vspace{8mm}
+    {\lz@fixedtitle\lzsize{26}{32}课\hspace{0.18em}程\hspace{0.18em}论\hspace{0.18em}文\par}
+    \vspace{20mm}
+    {\lzsize{16}{22}
+     \@ifundefined{CoverTitleLines}{%
+       \lz@titlerow{论文题目（中文）}{\TitleCN}\vspace{10bp}
+       \lz@titlerow{论文题目（英文）}{\lzsize{14.5}{20}\TitleEN}%
+     }{\CoverTitleLines}
+     \vspace{24mm}
+     \lz@field{学生姓名}{\StudentName}%
+     \lz@optfield{学\hfill 号\hspace{1em}}{StudentID}%
+     \lz@optfield{指导教师}{Supervisor}%
+     \lz@optfield{学\hfill 院\hspace{1em}}{College}%
+     \lz@optfield{专\hfill 业\hspace{1em}}{Major}%
+     \lz@optfield{年\hfill 级\hspace{1em}}{Grade}}
+    \vfill
+  \end{center}\clearpage\hypersetup{pageanchor=true}}
+
+% 两项声明照录学校样张。签字、日期、授权选项由本人和导师填写。
+\newcommand{\lz@line}[1]{\underline{\hspace{#1}}}
+\newcommand{\lz@signrow}[2]{%
+  \noindent\makebox[.5\linewidth][l]{#1\lz@line{32mm}}#2\lz@line{32mm}\par}
+\newcommand{\lz@declarationhead}[1]{{\centering\bfseries\lzsize{16}{20}#1\par}\vspace{16bp}}
+\newcommand{\thesisdeclarations}{%
+  \thispagestyle{empty}\vspace*{5mm}
+  \lz@declarationhead{诚信责任书}
+  本人郑重声明：本人所呈交的毕业论文（设计），是在导师的指导下独立进行研究所取得的成果。毕业论文（设计）中凡引用他人已经发表或未发表的成果、数据、观点等，均已明确注明出处。除文中已经注明引用的内容外，不包含任何其他个人、集体已经发表或未发表的论文。\par
+  本声明的法律责任由本人承担。\par
+  \vspace{13mm}\lz@signrow{论文作者签名：}{日\qquad 期：}
+  \vspace{15mm}\lz@declarationhead{关于毕业论文（设计）使用授权的声明}
+  本人在导师指导下所完成的论文及相关的职务作品，知识产权归属兰州大学。本人完全了解兰州大学有关保存、使用毕业论文（设计）的规定，同意学校保存或向国家有关部门或机构送交论文的纸质版和电子版，允许论文被查阅和借阅；本人授权兰州大学可以将本毕业论文（设计）的全部或部分内容编入有关数据库进行检索，可以采用任何复制手段保存和汇编本毕业论文（设计）。本人离校后发表、使用毕业论文（设计）或与该毕业论文（设计）直接相关的学术论文或成果时，第一署名单位仍然为兰州大学。\par
+  本毕业论文（设计）研究内容：\par
+  □可以公开\par
+  □不宜公开，已在学位办公室办理保密申请，解密后适用本授权书。\par
+  （请在以上选项内选择其中一项打“√”）\par
+  \vspace{13mm}\lz@signrow{论文作者签名：}{导师签名：}
+  \vspace{6mm}\lz@signrow{日\hspace{4em}期：}{日\qquad 期：}
+  \clearpage\hypersetup{pageanchor=true}}
+
+\newcommand{\lz@abstracthead}[3]{%
+  \phantomsection\addcontentsline{toc}{chapter}{#1}%
+  \vspace*{\dimexpr24bp-\topskip\relax}%
+  {\lz@titlealign\lzsize{20}{26}#2\par}\vspace{18bp}
+  {\centering\sffamily\lzsize{16}{19.2}#3\par}\vspace{16bp}}
+\newenvironment{cnabstract}
+  {\clearpage\pagenumbering{Roman}\pagestyle{lzbody}%
+   \lz@abstracthead{中文摘要}{\bfseries\TitleCN}{中文摘要}%
+   \noindent\textbf{摘要：}\ignorespaces}
+  {\par\clearpage}
+\newenvironment{enabstract}
+  {\clearpage\pagestyle{lzbody}\frenchspacing%
+   \lz@abstracthead{英文摘要}{\TitleEN}{\bfseries Abstract}%
+   \noindent\textbf{Abstract:} \ignorespaces}
+  {\par\clearpage}
+\newcommand{\cnkeywords}[1]{\par\vspace{20bp}\noindent\textbf{关键词：}#1\par}
+\newcommand{\enkeywords}[1]{\par\vspace{20bp}%
+  {\raggedright\hyphenpenalty=10000\settowidth{\hangindent}{\textbf{Keywords:} }%
+   \noindent\textbf{Keywords:} #1\par}}
+
+% 主体、附录与致谢。
+\newcommand{\lz@unnumbered}[2]{\chapter*{#1}\addcontentsline{toc}{chapter}{#2}}
+\newcommand{\thesisintro}{%
+  \clearpage\pagenumbering{arabic}\pagestyle{lzbody}%
+  \lz@unnumbered{引\quad 言}{引言}}
+\newcommand{\thesisreferences}{\clearpage\printbibliography[heading=bibintoc,title={参考文献}]}
+\newcommand{\thesisappendix}{%
+  \lz@unnumbered{附\qquad 录}{附录}%
+  \setcounter{figure}{0}\setcounter{table}{0}\setcounter{equation}{0}%
+  \renewcommand{\thefigure}{\arabic{figure}}\renewcommand{\thetable}{\arabic{table}}%
+  \renewcommand{\theHfigure}{app.\arabic{figure}}\renewcommand{\theHtable}{app.\arabic{table}}%
+  \renewcommand{\theHequation}{app.\arabic{equation}}%
+  \lzsize{10.5}{20}\setlength{\parindent}{2\ccwd}}
+\newenvironment{thankssection}
+  {\clearpage\normalsize\lz@unnumbered{致\qquad 谢}{致谢}%
+   \CJKfamily{lzfang}\setlength{\parindent}{2\ccwd}}
+  {\par\clearpage}
+
+\DeclareCaptionFont{lzusmall}{\normalfont\lzsize{10.5}{12.6}}
+\DeclareCaptionLabelFormat{lzulabel}{#1#2}
+\captionsetup{font=lzusmall,labelformat=lzulabel,labelsep=quad,
+  justification=centering,singlelinecheck=false}
+\captionsetup[figure]{position=bottom,aboveskip=6bp,belowskip=12bp}
+\captionsetup[table]{position=top,aboveskip=6bp,belowskip=6bp}
+\newcommand{\sourcenote}[1]{\par{\raggedright\normalfont\lzsize{10.5}{12.6}\noindent 注：#1\par}}
+
+% Word 原表三格的高度分别约为 114、52、54 mm，保持整页供线下填写。
+\newcommand{\lz@gradecell}[2]{%
+  \hbox to \linewidth{\vrule width.5bp\hfill
+  \vbox to #1{\hsize=\dimexpr\linewidth-4mm-1bp\relax
+    \linewidth=\hsize\parindent=0pt\vskip2mm #2\par\vskip2mm}%
+  \hfill\vrule width.5bp}\hrule height.5bp}
+\newcommand{\thesisgradeform}{%
+  \clearpage\thispagestyle{lzgrade}%
+  {\centering\normalfont\lz@fixedtitle\lzsize{16}{20}毕业论文（设计）成绩表\par}
+  \vspace{8mm}
+  \begingroup\lzsize{14}{20}\offinterlineskip
+  \hrule height.5bp
+  \lz@gradecell{114mm}{导师评语\par\vfil
+     \bfseries 建议成绩\quad\lz@line{30mm}\hfill
+     \lzsize{15}{20}指导教师（签字）\lz@line{32mm}\hspace*{6mm}\par\vskip9mm}
+  \lz@gradecell{52mm}{\bfseries\lzsize{15}{20}答辩委员会意见\par\vfil
+     \noindent\hfill 答辩委员会负责人（签字）\lz@line{44mm}\hspace*{6mm}\par\vskip5mm}
+  \lz@gradecell{54mm}{\bfseries\lzsize{15}{20}\vfil
+     成绩\quad\lz@line{30mm}\hfill 学院（盖章）\hspace*{47mm}\par
+     \vskip9mm\lzsize{12}{20}\noindent\hfill 年\quad 月\quad 日\hspace*{10mm}\par\vfil}
+  \endgroup\clearpage}

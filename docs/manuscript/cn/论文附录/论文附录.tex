@@ -1,0 +1,92 @@
+% !TeX program = xelatex
+% 置于主文件的 \thesisreferences 之后、\end{document} 之前。
+% \input{论文附录/论文附录.tex}
+% 在主稿目录用 XeLaTeX 编译。附图使用主稿原有的相对路径。
+\clearpage
+\begingroup
+\pagestyle{lzbody}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{2\ccwd}
+\setlength{\emergencystretch}{2em}
+\captionsetup{list=false,hypcap=false}
+\newcommand{\dyAppHeader}[1]{%
+  \par\vspace*{6bp}%
+  {\normalfont\sffamily\bfseries\lzsize{16}{19.2}\centering #1\par}%
+  \vspace{12bp}}
+\newcommand{\dyAppSection}[2]{%
+  \phantomsection\addcontentsline{toc}{chapter}{#1}\dyAppHeader{#1}%
+  \setcounter{figure}{0}\setcounter{table}{0}%
+  \renewcommand{\thefigure}{#2\arabic{figure}}%
+  \renewcommand{\thetable}{#2\arabic{table}}%
+  \renewcommand{\theHfigure}{dyapp.#2.\arabic{figure}}%
+  \renewcommand{\theHtable}{dyapp.#2.\arabic{table}}}
+\lzsize{10.5}{16}
+\dyAppSection{附录 A\quad 新闻标题编码手册}{A}
+\par\vspace{2bp}\begingroup\centering
+\captionof{table}{情绪强度的编码标准与文案示例}\label{tab:dyappA1}
+\lzsize{10.5}{15}\setlength{\tabcolsep}{0bp}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+\toprule
+\parbox[c]{.104\linewidth}{\centering 强度\par} & \parbox[c]{.183\linewidth}{\centering 判定标准\par} & \parbox[c]{.476\linewidth}{\centering 抖音文案原文\par} & \parbox[c]{.152\linewidth}{\centering 账号及月份\par} \\[2bp]\midrule\addlinespace[3bp]
+0（无） & \parbox[c]{.183\linewidth}{\centering 客观陈述\par} & \parbox[c]{.476\linewidth}{\raggedright 台湾台东县发生6.5级地震\newline 震源深度10千米\par} & \parbox[c]{.152\linewidth}{\centering \href{https://www.douyin.com/video/7144353275779779870}{新华社}\\[-.3bp]2022.09\par} \\\addlinespace[7bp]
+1（弱） & \parbox[c]{.183\linewidth}{\centering 温和评价\par} & \parbox[c]{.476\linewidth}{\raggedright 春日可期！\newline 时隔三年，中国出境团队游按下重启键。\par} & \parbox[c]{.152\linewidth}{\centering \href{https://www.douyin.com/video/7197332586899836219}{央视新闻}\\[-.3bp]2023.02\par} \\\addlinespace[7bp]
+2（中） & \parbox[c]{.183\linewidth}{\centering 直接表达情绪\par} & \parbox[c]{.476\linewidth}{\raggedright 孙颖莎夺得WTT新加坡\newline 大满贯赛女单冠军，祝贺！\par} & \parbox[c]{.152\linewidth}{\centering \href{https://www.douyin.com/video/7612268086175059254}{新华社}\\[-.3bp]2026.03\par} \\\addlinespace[7bp]
+3（强） & \parbox[c]{.183\linewidth}{\centering 连续强化情绪\par} & \parbox[c]{.476\linewidth}{\raggedright 十一连胜庆十一！\newline 女排姑娘的礼物太给力了！大赞！\par} & \parbox[c]{.152\linewidth}{\centering \href{https://www.douyin.com/video/6741998625699794179}{经济日报}\\[-.3bp]2019.09\par} \\\addlinespace[3bp]
+\bottomrule\end{tabular*}\par\endgroup\vspace{12bp}
+\par\vspace{2bp}\begingroup\centering
+\captionof{table}{信息缺口的判定与文案示例}\label{tab:dyappA2}
+\lzsize{10.5}{15}\setlength{\tabcolsep}{0bp}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+\toprule
+\parbox[c]{.104\linewidth}{\centering 缺口\par} & \parbox[c]{.183\linewidth}{\centering 判定标准\par} & \parbox[c]{.476\linewidth}{\centering 抖音文案原文\par} & \parbox[c]{.152\linewidth}{\centering 账号及月份\par} \\[2bp]\midrule\addlinespace[3bp]
+0（无） & \parbox[c]{.183\linewidth}{\centering 常规省略\par} & \parbox[c]{.476\linewidth}{\raggedright 苏超决赛点球大战！\newline 泰州队4：3战胜南通队夺冠。\par} & \parbox[c]{.152\linewidth}{\centering \href{https://www.douyin.com/video/7567782479789051171}{光明日报}\\[-.3bp]2025.11\par} \\\addlinespace[7bp]
+0（无） & \parbox[c]{.183\linewidth}{\centering 提问后已作答\par} & \parbox[c]{.476\linewidth}{\raggedright 成都有一条“最土豪长廊”，有多土豪？\newline 它50米挂满了腊肉香肠！\par} & \parbox[c]{.152\linewidth}{\centering \href{https://www.douyin.com/video/6766905526925200643}{中国新闻网}\\[-.3bp]2019.12\par} \\\addlinespace[7bp]
+0（无） & \parbox[c]{.183\linewidth}{\centering 已给出回应内容\par} & \parbox[c]{.476\linewidth}{\raggedright 国防部回应美方威胁恫吓：\newline 我们从来就不吃这一套。\par} & \parbox[c]{.152\linewidth}{\centering \href{https://www.douyin.com/video/7385191252448365843}{人民日报}\\[-.3bp]2024.06\par} \\\addlinespace[7bp]
+1（有） & \parbox[c]{.183\linewidth}{\centering 提问后未作答\par} & \parbox[c]{.476\linewidth}{\raggedright 什么是泄洪？\newline 蓄滞洪区都在哪里？一支视频弄清楚。\par} & \parbox[c]{.152\linewidth}{\centering \href{https://www.douyin.com/video/7263655685718641981}{人民日报}\\[-.3bp]2023.08\par} \\\addlinespace[7bp]
+1（有） & \parbox[c]{.183\linewidth}{\centering 未揭晓具体举动\par} & \parbox[c]{.476\linewidth}{\raggedright 男子创业失败在家全职带娃，\newline 1岁多女儿的举动让他感到治愈。\par} & \parbox[c]{.152\linewidth}{\centering \href{https://www.douyin.com/video/7392031959683255588}{中国青年报}\\[-.3bp]2024.07\par} \\\addlinespace[7bp]
+1（有） & \parbox[c]{.183\linewidth}{\centering 未揭晓反转结局\par} & \parbox[c]{.476\linewidth}{\raggedright 大鹅“冰封”湖面嘴巴不停哆嗦\newline 后续有反转！\par} & \parbox[c]{.152\linewidth}{\centering \href{https://www.douyin.com/video/7055246595113192740}{中国新闻网}\\[-.3bp]2022.01\par} \\\addlinespace[7bp]
+1（有） & \parbox[c]{.183\linewidth}{\centering 未给出回应内容\par} & \parbox[c]{.476\linewidth}{\raggedright 运动员成绩有好有坏\newline 甚至有个别运动员遭到非议\hspace{0.62em}官方回应\par} & \parbox[c]{.152\linewidth}{\centering \href{https://www.douyin.com/video/7063739530951560455}{中国新闻网}\\[-.3bp]2022.02\par} \\\addlinespace[3bp]
+\bottomrule\end{tabular*}\par\endgroup
+\clearpage
+\dyAppSection{附录 B\quad 分媒体的历时变化}{B}
+\lzsize{10.5}{16}
+\par\vspace{6bp}\begingroup\centering
+\includegraphics[width=.98\linewidth]{论文图表/分账号拟合/附图1_各媒体情绪强度.pdf}\par
+\captionof{figure}{各媒体新闻标题的月均情绪强度（2019.01—2026.11）}\label{fig:dyappB1}\endgroup
+\vspace{12bp}
+\par\vspace{4bp}\begingroup\centering
+\captionof{table}{各媒体情绪强度的 Mann–Kendall 趋势检验}\label{tab:dyappB1}
+\lzsize{10.5}{16.5}\setlength{\tabcolsep}{6bp}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+媒体 & \multicolumn{1}{c}{Sen 年斜率（0–1 量表）} & \multicolumn{1}{c}{\(Z\)} & \multicolumn{1}{c}{原始 \(p\)} & \multicolumn{1}{c}{BH 校正 \(p\)} \\\midrule
+人民日报 & \(-0.0284\) & \(-6.765\) & \(<0.001\) & \(<0.001\) \\
+新华社 & \(-0.0335\) & \(-7.118\) & \(<0.001\) & \(<0.001\) \\
+央视新闻 & \(-0.0174\) & \(-5.331\) & \(<0.001\) & \(<0.001\) \\
+光明日报 & \(-0.0166\) & \(-3.794\) & \(<0.001\) & \(<0.001\) \\
+经济日报 & \(-0.0158\) & \(-2.906\) & 0.004 & 0.006 \\
+中国青年报 & \(-0.0234\) & \(-7.575\) & \(<0.001\) & \(<0.001\) \\
+中国新闻网 & \(-0.0163\) & \(-5.080\) & \(<0.001\) & \(<0.001\) \\
+\bottomrule\end{tabular*}\par\endgroup
+\clearpage
+\dyAppHeader{附录 B\quad 分媒体的历时变化（续）}
+\lzsize{10.5}{16}
+\par\vspace{6bp}\begingroup\centering
+\includegraphics[width=.98\linewidth]{论文图表/分账号拟合/附图2_各媒体信息缺口.pdf}\par
+\captionof{figure}{各媒体新闻标题的信息缺口使用比例（2019.01—2026.11）}\label{fig:dyappB2}\endgroup
+\vspace{12bp}
+\par\vspace{4bp}\begingroup\centering
+\captionof{table}{各媒体信息缺口使用比例的 Mann–Kendall 趋势检验}\label{tab:dyappB2}
+\lzsize{10.5}{16.5}\setlength{\tabcolsep}{6bp}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+媒体 & \multicolumn{1}{c}{Sen 年斜率（百分点）} & \multicolumn{1}{c}{\(Z\)} & \multicolumn{1}{c}{原始 \(p\)} & \multicolumn{1}{c}{BH 校正 \(p\)} \\\midrule
+人民日报 & 0.000 & \(-0.019\) & 0.985 & 0.985 \\
+新华社 & \(-0.131\) & \(-1.058\) & 0.290 & 0.369 \\
+央视新闻 & \(+0.058\) & 0.408 & 0.683 & 0.736 \\
+光明日报 & \(-0.474\) & \(-2.022\) & 0.043 & 0.060 \\
+经济日报 & \(+1.282\) & 3.260 & 0.001 & 0.002 \\
+中国青年报 & \(-0.640\) & \(-5.073\) & \(<0.001\) & \(<0.001\) \\
+中国新闻网 & \(-0.100\) & \(-0.794\) & 0.427 & 0.498 \\
+\bottomrule\end{tabular*}\par\endgroup
+\par\clearpage\endgroup

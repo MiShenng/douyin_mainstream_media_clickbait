@@ -1,6 +1,8 @@
 # Data Dictionary
 
-All three files are UTF-8 CSVs. Read `video_id` as text to retain every digit. In a spreadsheet, import the CSV and explicitly set that column to text before loading it. The same applies to the categorical topic code.
+All files are UTF-8 CSVs. Read `video_id` as text to retain every digit. In a spreadsheet, import the CSV and explicitly set that column to text before loading it. The same applies to the categorical topic code.
+
+[Data by outlet](by_outlet/) provides separate video and monthly CSVs for each of the seven news outlets.
 
 ## Video records
 

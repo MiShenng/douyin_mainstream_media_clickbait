@@ -56,6 +56,8 @@ Next, I’d like to collect the video covers and see how often they reveal the d
 
 The [analytic dataset](data/processed/douyin_central_media_186284.csv) covers **186,284 videos** from *People's Daily*, Xinhua News Agency, CCTV News, *Guangming Daily*, *Economic Daily*, *China Youth Daily*, and China News Service. All seven outlets appear in each of the 95 months. The regressions use the 183,589 videos with recorded like counts.
 
+[**Data by outlet**](data/processed/by_outlet/) · Separate video records, monthly statistics, and Appendix B figures for all seven outlets.
+
 ## Repository Structure
 
 ```text

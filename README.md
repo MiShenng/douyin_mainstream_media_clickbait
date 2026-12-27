@@ -24,22 +24,16 @@ The study addresses three questions.
 
 ## Main Results
 
-**Headline strategies changed at different rates.** Average emotional intensity fell by an estimated 0.024 points per year. The share of captions with an information gap showed no statistically significant trend (*p* = .307). The share combining both strategies fell from 5.93% in 2019 to 3.29% in 2026 when comparing January through November of each year.
+**Changes over time.** Average emotional intensity fell by an estimated 0.024 points per year. The [monthly averages](results/tables/rq1_monthly_trends.csv) give each outlet equal weight. The [trend tests](results/tables/rq1_mann_kendall_tests.csv) found no significant change in the share of captions with an information gap (*p* = .307). The share combining both strategies fell from 5.93% in 2019 to 3.29% in 2026, comparing January through November of each year.
 
-![Monthly mean emotional intensity and information gap share across seven outlets, 2019–2026](results/figures/figure1_trends_en.png)
+**Video likes.** In the [main-effects model](results/tables/table3_negative_binomial_regression.csv), an increase of 1/3 on the intensity scale was associated with 40.3% more expected likes. The estimated association between information gaps and likes was close to zero (*p* = .994).
 
-*Figure 1.* Each point gives the seven outlets equal weight for one month. The red lines show linear fits. [Monthly data](results/tables/rq1_monthly_trends.csv) · [Trend tests](results/tables/rq1_mann_kendall_tests.csv)
-
-**The relationship between information gaps and likes depended on emotional intensity.** In the main-effects model, an increase of 1/3 on the intensity scale was associated with 40.3% more expected likes. The estimated main effect of an information gap was close to zero (*p* = .994). The interaction model gives the following comparisons between captions with and without a gap at the same intensity.
+The [interaction model’s predictions](results/tables/figure2_predicted_likes_curve.csv) show how that comparison changes with emotional intensity. At each level, the table compares captions with an information gap to those without one.
 
 | Emotional intensity | Ratio of expected likes | Difference | *p* |
 | --- | ---: | ---: | ---: |
 | 1/3 | 1.067 | +6.7% | .217 |
 | 2/3 | 1.346 | +34.6% | .003 |
-
-![Predicted cumulative likes by emotional intensity for captions with and without an information gap](results/figures/figure2_interaction_en.png)
-
-*Figure 2.* Predictions average over the observed distribution of controls. Shading shows 95% confidence intervals. [Predicted values](results/tables/figure2_predicted_likes_curve.csv) · [Regression estimates](results/tables/table3_negative_binomial_regression.csv)
 
 ## Main Contributions
 
